@@ -13,11 +13,13 @@ function ListGroup() {
   ];
 
   cities = [];
-  const message = cities.length === 0 ? "No cities found" : null;
+  const getMessage = () => {
+    return cities.length === 0 ? "No cities found" : null;
+  };
   return (
     <>
       <h1>List Group</h1>
-      {message}
+      {getMessage()}
       <ul className="list-group">
         {cities.map((city) => (
           <li className="list-group-item">
