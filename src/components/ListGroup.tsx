@@ -1,21 +1,36 @@
+interface CityItem {
+  city: string;
+  country: string;
+}
+
 function ListGroup() {
-  const cities: Record<string, string> = {
-    US: "New York",
-    India: "Delhi",
-    UK: "London",
-    Japan: "Tokyo",
-    Australia: "Sydney",
-  };
+  const cities: CityItem[] = [
+    { country: "US", city: "New York" },
+    { country: "India", city: "Delhi" },
+    { country: "UK", city: "London" },
+    { country: "Japan", city: "Tokyo" },
+    { country: "Australia", city: "Sydney" },
+  ];
 
   return (
     <>
       <h1>List Group</h1>
       <ul className="list-group">
-        <li className="list-group-item">{cities.US}</li>
-        <li className="list-group-item">{cities.Australia}</li>
-        <li className="list-group-item">{cities.India}</li>
-        <li className="list-group-item">{cities.UK}</li>
-        <li className="list-group-item">{cities.Japan}</li>
+        <li className="list-group-item">
+          {cities[0].country}: {cities[0].city}
+        </li>
+        <li className="list-group-item">
+          {cities[1].country}: {cities[1].city}
+        </li>
+        <li className="list-group-item">
+          {cities[2].country}: {cities[2].city}
+        </li>
+        <li className="list-group-item">
+          {cities[3].country}: {cities[3].city}
+        </li>
+        <li className="list-group-item">
+          {cities[4].country}: {cities[4].city}
+        </li>
       </ul>
     </>
   );
