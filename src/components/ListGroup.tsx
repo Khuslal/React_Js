@@ -12,18 +12,26 @@ function ListGroup() {
     { country: "Australia", city: "Sydney" },
   ];
 
-  cities = [];
+  // cities = [];
   const getMessage = () => {
     return cities.length === 0 ? "No cities found" : null;
   };
+
+  // event handler
+  const handleClick = (item: CityItem) =>
+    console.log(`${item.country} : ${item.city}`);
   return (
     <>
       <h1>List Group</h1>
       {getMessage()}
       <ul className="list-group">
-        {cities.map((city) => (
-          <li className="list-group-item">
-            {city.country} : {city.city}
+        {cities.map((item) => (
+          <li
+            key={item.country}
+            className="list-group-item"
+            onClick={() => handleClick(item)}
+          >
+            {item.country} : {item.city}
           </li>
         ))}
       </ul>
