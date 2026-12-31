@@ -4,7 +4,7 @@ interface CityItem {
 }
 
 function ListGroup() {
-  const cities: CityItem[] = [
+  let cities: CityItem[] = [
     { country: "US", city: "New York" },
     { country: "India", city: "Delhi" },
     { country: "UK", city: "London" },
@@ -12,12 +12,17 @@ function ListGroup() {
     { country: "Australia", city: "Sydney" },
   ];
 
+  cities = [];
+  const message = cities.length === 0 ? "No cities found" : null;
   return (
     <>
       <h1>List Group</h1>
+      {message}
       <ul className="list-group">
         {cities.map((city) => (
-          <li className="list-group-item">{city.country} : {city.city}</li>
+          <li className="list-group-item">
+            {city.country} : {city.city}
+          </li>
         ))}
       </ul>
     </>
