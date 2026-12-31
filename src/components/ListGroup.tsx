@@ -1,14 +1,21 @@
 function ListGroup() {
-  const city = ["New York", "San Francisco", "Tokyo", "London", "Paris"];
+  const cities: Record<string, string> = {
+    US: "New York",
+    India: "Delhi",
+    UK: "London",
+    Japan: "Tokyo",
+    Australia: "Sydney",
+  };
+
   return (
     <>
       <h1>List Group</h1>
       <ul className="list-group">
-        <li className="list-group-item">{city[0]}</li>
-        <li className="list-group-item">{city[1]}</li>
-        <li className="list-group-item">{city[2]}</li>
-        <li className="list-group-item">{city[3]}</li>
-        <li className="list-group-item">{city[4]}</li>
+        <li className="list-group-item">{cities.US}</li>
+        <li className="list-group-item">{cities.Australia}</li>
+        <li className="list-group-item">{cities.India}</li>
+        <li className="list-group-item">{cities.UK}</li>
+        <li className="list-group-item">{cities.Japan}</li>
       </ul>
     </>
   );
